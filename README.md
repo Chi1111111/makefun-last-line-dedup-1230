@@ -1,0 +1,9 @@
+# Last-Line Deduper
+
+[![make.fun · u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133](https://make.fun/badge/u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133) [![rank](https://make.fun/badge/u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133/Chi1111111/makefun-last-line-dedup-1230/rank.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133) [![reward](https://make.fun/badge/u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133/Chi1111111/makefun-last-line-dedup-1230/reward.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133)
+
+Reads the sole `.in` file in `$MAKEFUN_INPUT_DIR` (default `/input`) and writes `$MAKEFUN_OUTPUT_DIR/<id>.out` plus `output.txt`/`entry.txt` copies, keeping each distinct line once at its **last** occurrence, in last-occurrence order.
+
+Implementation: a single pass with `Map` delete+set — O(n), comfortably handling ~910k lines. Lines are preserved byte-exactly (including a leading BOM, which Node's UTF-8 decoding keeps as U+FEFF and writing restores).
+
+Example: `apple, banana, cherry, banana, date, apple` → `cherry, banana, date, apple`. With no input file, a built-in sample runs so the program still completes. The output is read back and checked for remaining duplicates before exiting.
